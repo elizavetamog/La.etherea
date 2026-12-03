@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>la etherea</title>
+<meta name="description" content="la etherea — вязаный топ с отстёгивающимися рукавами. Три цвета, one size. Предзаказ через Instagram @la.etherea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Раскладка: журнальные арки, чередование бордовых и кремовых полос, текст рядом с фото, а не поверх. */
+:root{
+  --silk:#F0E4D8; --oat:#D8C8B8; --greige:#B0A094; --cherry:#481A1E; --noir:#301820;
+  --ink-soft:#6B4B4E;
+  --serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--silk);color:var(--noir);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+.display{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:.01em;margin:0;text-wrap:balance}
+.display em{font-style:italic;font-weight:300}
+:focus-visible{outline:2px solid var(--greige);outline-offset:3px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--noir);color:var(--silk)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--noir)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--serif);font-size:24px;letter-spacing:.22em;text-decoration:none;font-weight:400;white-space:nowrap}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--oat)}
+.nav a:hover{color:var(--silk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 28px;border:1px solid currentColor;background:transparent;color:inherit;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn.solid{background:var(--silk);color:var(--noir);border-color:var(--silk)}
+.btn.solid:hover{background:var(--oat);border-color:var(--oat)}
+.btn.dark{background:var(--noir);color:var(--silk);border-color:var(--noir)}
+.btn.dark:hover{background:var(--cherry);border-color:var(--cherry)}
+.btn.ghost:hover{background:rgba(240,228,216,.1)}
+.top .btn{min-height:40px;padding:0 20px}
+
+/* hero */
+.hero{background:var(--noir);color:var(--silk);padding-block:56px 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end}
+.hero-copy{display:flex;flex-direction:column;gap:28px;padding-bottom:12px;min-width:0}
+.hero h1{font-size:clamp(46px,7vw,92px)}
+.hero p{margin:0;max-width:44ch;color:var(--oat);font-size:17px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.arch{border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--greige);aspect-ratio:4/5.4;width:100%;max-width:440px;justify-self:end;background:var(--cherry)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--greige)}
+
+/* collection */
+.sec{padding-block:96px}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:48px}
+.sec-head .eyebrow{color:var(--ink-soft)}
+.sec-head h2{font-size:clamp(36px,5vw,64px)}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
+.thumbs{display:flex;flex-direction:column;gap:12px}
+.thumb{padding:0;border:1px solid transparent;background:none;cursor:pointer;border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:3/4;opacity:.55;transition:opacity .2s,border-color .2s}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb[aria-current="true"]{opacity:1;border-color:var(--noir)}
+.thumb:hover{opacity:1}
+.stage{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5.2;background:var(--oat);border:1px solid var(--greige)}
+.stage img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.stage img.fade{opacity:0}
+.buy{display:flex;flex-direction:column;gap:28px;min-width:0;padding-top:8px}
+.buy-title{display:flex;flex-direction:column;gap:6px}
+.buy-title .display{font-size:clamp(34px,4vw,52px)}
+.price{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.price strong{font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:.02em}
+.tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--greige);color:var(--ink-soft)}
+.lead{margin:0;max-width:52ch;color:var(--ink-soft)}
+.sw-label{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.sw-label span:last-child{color:var(--ink-soft)}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 8px 12px;background:transparent;border:1px solid var(--oat);cursor:pointer;color:inherit;font:inherit;transition:border-color .2s,background .2s}
+.sw:hover{border-color:var(--greige)}
+.sw[aria-pressed="true"]{border-color:var(--noir);background:rgba(216,200,184,.35)}
+.dot{width:44px;height:44px;border-radius:50%;border:1px solid rgba(48,24,32,.25)}
+.sw b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;line-height:1}
+.sw small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--oat)}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--oat);font-size:14px}
+.facts li span:first-child{color:var(--ink-soft);flex:none}
+.facts li span:last-child{text-align:right}
+.cta{display:flex;flex-direction:column;gap:12px}
+.cta .btn{width:100%;min-height:56px}
+.note{margin:0;font-size:13px;color:var(--ink-soft)}
+.msg{margin:0;padding:12px 14px;background:var(--oat);font-size:13px;display:none}
+.msg.on{display:block}
+
+/* sleeves */
+.sleeves{background:var(--cherry);color:var(--silk)}
+.sl-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.pair .arch{max-width:none;border-radius:999px 999px 0 0;aspect-ratio:3/4.4}
+.pair figcaption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--oat)}
+.sl-copy{display:flex;flex-direction:column;gap:24px;min-width:0}
+.sl-copy .display{font-size:clamp(36px,5vw,64px)}
+.sl-copy p{margin:0;color:var(--oat);max-width:46ch}
+.list{display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:16px;align-items:baseline;font-size:15px;color:var(--silk)}
+.list li::before{content:"";flex:none;width:28px;height:1px;background:var(--greige);transform:translateY(-4px)}
+
+/* palette strip */
+.mood{background:var(--oat)}
+.mood-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center}
+.clasp{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--greige)}
+.clasp img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.mood-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+.mood-copy .display{font-size:clamp(34px,4.5vw,56px)}
+.mood-copy p{margin:0;max-width:44ch;color:var(--ink-soft)}
+
+/* order steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--noir);list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{padding:28px 24px 8px 0;display:flex;flex-direction:column;gap:12px;counter-increment:s}
+.steps li::before{content:counter(s,upper-roman);font-family:var(--serif);font-size:44px;font-weight:300;line-height:1}
+.steps h3{margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.steps p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+/* terms */
+.terms{background:var(--noir);color:var(--silk)}
+.terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.terms h3{margin:0 0 20px;font-family:var(--serif);font-weight:300;font-size:38px;line-height:1.1}
+.terms dl{margin:0;display:flex;flex-direction:column}
+.terms dl div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid rgba(176,160,148,.35);font-size:15px}
+.terms dt{color:var(--oat)}
+.terms dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.terms .note{color:var(--greige);margin-top:16px}
+
+/* final */
+.final{background:var(--silk);text-align:center}
+.final .wrap{display:flex;flex-direction:column;align-items:center;gap:28px}
+.final .display{font-size:clamp(40px,6vw,80px)}
+.final p{margin:0;color:var(--ink-soft);max-width:48ch}
+footer{background:var(--noir);color:var(--oat);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
+footer .logo{color:var(--silk)}
+footer small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--greige)}
+
+@media (max-width:900px){
+  .nav a.n{display:none}
+  .hero .wrap,.product,.sl-grid,.mood-grid,.terms-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .arch{justify-self:center;max-width:380px}
+  .sec{padding-block:64px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mood-grid .clasp{max-width:380px;margin:0 auto;width:100%}
+  .hero{padding-block:40px 56px}
+}
+@media (max-width:520px){
+  .gallery{grid-template-columns:minmax(0,1fr)}
+  .thumbs{flex-direction:row;order:2}
+  .thumb{width:64px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .top .btn span{display:none}
+  .logo{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img{transition:none}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">la etherea</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a class="n" href="#collection">Коллекция</a>
+      <a class="n" href="#detail">Рукава</a>
+      <a class="n" href="#order">Как заказать</a>
+      <a class="n" href="#delivery">Доставка</a>
+      <a class="btn solid" href="https://ig.me/m/la.etherea" target="_blank" rel="noopener">@la.etherea</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow" style="color:var(--greige)">drop I · предзаказ открыт</span>
+        <h1 class="display">Вязаный топ,<br><em>который меняет образ</em></h1>
+        <p>Халтер с высоким воротом и съёмные рукава-накидка. Один топ для вечера в городе и для прохладного утра. Три цвета, один размер.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#collection">Выбрать цвет</a>
+          <a class="btn ghost" href="https://ig.me/m/la.etherea" target="_blank" rel="noopener">Написать в Instagram</a>
+        </div>
+        <div class="hero-meta eyebrow"><span>One size</span><span>5 950 ₽</span><span>Предоплата 100%</span></div>
+      </div>
+      <div class="arch"><img src="hero.jpg" alt="Чёрный топ la etherea с отстёгивающимся рукавом, вечерний город" style="object-position:50% 38%"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Коллекция</span>
+        <h2 class="display">Топ + накидка, <em>три цвета</em></h2>
+      </div>
+      <div class="product">
+        <div class="gallery">
+          <div class="thumbs" id="thumbs" role="group" aria-label="Фотографии"></div>
+          <div class="stage"><img id="stage" src="nuit1.jpg" alt="Топ la etherea, цвет Nuit"></div>
+        </div>
+        <div class="buy">
+          <div class="buy-title">
+            <span class="eyebrow" style="color:var(--ink-soft)">Éther top</span>
+            <h3 class="display" id="pname" style="margin:0">Nuit</h3>
+          </div>
+          <div class="price"><strong>5 950 ₽</strong><span class="tag">One size</span></div>
+          <p class="lead" id="pdesc"></p>
+          <div>
+            <div class="sw-label"><span>Цвет</span><span id="pcolor">Чёрный</span></div>
+            <div class="swatches" id="swatches"></div>
+          </div>
+          <ul class="facts">
+            <li><span>В комплекте</span><span>топ + накидка (съёмные рукава)</span></li>
+            <li><span>Размер</span><span>One size</span></li>
+            <li><span>Материал</span><span>вязаный трикотаж</span></li>
+            <li><span>Застёжка</span><span>на спине</span></li>
+            <li><span>Оформление</span><span>предзаказ, предоплата 100%</span></li>
+          </ul>
+          <div class="cta">
+            <button class="btn dark" type="button" id="orderBtn">Заказать в Instagram</button>
+            <p class="msg" id="msg" role="status"></p>
+            <p class="note">Нажмите кнопку: текст заказа скопируется, откроется диалог с @la.etherea. Вставьте текст и отправьте.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sleeves" id="detail">
+    <div class="wrap sl-grid">
+      <div class="pair">
+        <figure>
+          <div class="arch"><img src="lait1.jpg" alt="Молочный топ с рукавами" style="object-position:48% 30%"></div>
+          <figcaption>I — с рукавами</figcaption>
+        </figure>
+        <figure>
+          <div class="arch"><img src="ciel3.jpg" alt="Светло-голубой топ без рукавов" style="object-position:66% 30%"></div>
+          <figcaption>II — без рукавов</figcaption>
+        </figure>
+      </div>
+      <div class="sl-copy">
+        <span class="eyebrow" style="color:var(--greige)">Съёмная накидка</span>
+        <h2 class="display">Два образа <em>в одной вещи</em></h2>
+        <p>Рукава отстёгиваются. С ними это вязаный топ с рукавами, без них открытый халтер с высоким воротом.</p>
+        <ul class="list">
+          <li>Рукава отстёгиваются и надеваются обратно</li>
+          <li>Высокий ворот и открытая спина с застёжкой</li>
+          <li>Один размер на всех</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mood">
+    <div class="wrap mood-grid">
+      <div class="clasp"><img src="detail.jpg" alt="Застёжка на спине топа la etherea"></div>
+      <div class="mood-copy">
+        <span class="eyebrow" style="color:var(--ink-soft)">Деталь</span>
+        <h2 class="display">Золотая застёжка <em>на спине</em></h2>
+        <p>Открытая спина закрывается одной застёжкой. Она единственный акцент в вещи, всё остальное держится на форме и фактуре вязки.</p>
+        <a class="btn dark" href="#collection" style="align-self:flex-start">Выбрать цвет</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Как заказать</span>
+        <h2 class="display">Заказ <em>через Instagram</em></h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Выберите цвет</h3><p>Nuit, Lait или Ciel. Размер один на всех.</p></li>
+        <li><h3>Напишите в Direct</h3><p>Кнопка «Заказать» копирует текст заказа и открывает диалог с @la.etherea.</p></li>
+        <li><h3>Оплатите 100%</h3><p>Предзаказ оформляется после полной предоплаты. Реквизиты пришлём в диалоге.</p></li>
+        <li><h3>Получите заказ</h3><p>Курьером по Москве или СДЭК до пункта выдачи по России.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec terms" id="delivery">
+    <div class="wrap terms-grid">
+      <div>
+        <h3>Доставка по Москве и России</h3>
+        <dl>
+          <div><dt>Курьер в пределах МКАД</dt><dd>500 ₽</dd></div>
+          <div><dt>СДЭК до пункта выдачи</dt><dd>3–7 дней</dd></div>
+          <div><dt>Оплата доставки СДЭК</dt><dd>при получении</dd></div>
+        </dl>
+        <p class="note">Срок СДЭК зависит от адреса.</p>
+      </div>
+      <div>
+        <h3>Условия предзаказа</h3>
+        <dl>
+          <div><dt>Предоплата</dt><dd>100%</dd></div>
+          <div><dt>Стоимость</dt><dd>5 950 ₽</dd></div>
+          <div><dt>Размер</dt><dd>One size</dd></div>
+          <div><dt>Расцветки</dt><dd>чёрный, молочный, светло-голубой</dd></div>
+        </dl>
+        <p class="note">Сроки изготовления и отправки уточняйте в Direct при заказе.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec final">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--ink-soft)">la etherea</span>
+      <h2 class="display">Предзаказ <em>открыт</em></h2>
+      <p>Выберите цвет и напишите в Instagram. Мы ответим в Direct и оформим заказ.</p>
+      <a class="btn dark" href="https://ig.me/m/la.etherea" target="_blank" rel="noopener">Написать @la.etherea</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">la etherea</a>
+    <small>Заказы в Instagram · <a href="https://instagram.com/la.etherea" target="_blank" rel="noopener">@la.etherea</a></small>
+    <small>© la etherea</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var colors={
+    nuit:{name:'Nuit',ru:'Чёрный',hex:'#1A0A0C',desc:'Глубокий чёрный. Рукава и топ в одном тоне, вечерний силуэт.',
+      photos:[['nuit1.jpg','50% 30%'],['nuit2.jpg','50% 40%'],['nuit3.jpg','62% 30%']]},
+    lait:{name:'Lait',ru:'Молочный',hex:'#EFE6DC',desc:'Тёплый молочный. Мягкий цвет, который хорошо сидит и с джинсами, и с чёрным низом.',
+      photos:[['lait1.jpg','50% 28%'],['lait2.jpg','50% 40%'],['lait3.jpg','50% 40%']]},
+    ciel:{name:'Ciel',ru:'Светло-голубой',hex:'#C9D8E3',desc:'Светло-голубой, как небо в дымке. Свежий цвет рядом с бордо и кремовым.',
+      photos:[['ciel1.jpg','50% 35%'],['ciel2.jpg','50% 40%'],['ciel3.jpg','66% 30%']]}
+  };
+  var cur='nuit', idx=0;
+  var $=function(i){return document.getElementById(i)};
+  var stage=$('stage'),thumbs=$('thumbs'),sw=$('swatches');
+
+  Object.keys(colors).forEach(function(k){
+    var c=colors[k],b=document.createElement('button');
+    b.type='button';b.className='sw';b.dataset.k=k;
+    b.innerHTML='<span class="dot" style="background:'+c.hex+'"></span><b>'+c.name+'</b><small>'+c.ru+'</small>';
+    b.addEventListener('click',function(){cur=k;idx=0;render(true)});
+    sw.appendChild(b);
+  });
+
+  function show(){
+    var p=colors[cur].photos[idx];
+    stage.classList.add('fade');
+    setTimeout(function(){
+      stage.src=p[0];stage.style.objectPosition=p[1];
+      stage.alt='Топ la etherea, цвет '+colors[cur].name;
+      stage.classList.remove('fade');
+    },120);
+    [].forEach.call(thumbs.children,function(t,i){t.setAttribute('aria-current',i===idx?'true':'false')});
+  }
+  function render(anim){
+    var c=colors[cur];
+    $('pname').textContent=c.name;$('pcolor').textContent=c.ru;$('pdesc').textContent=c.desc;
+    [].forEach.call(sw.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===cur?'true':'false')});
+    thumbs.innerHTML='';
+    c.photos.forEach(function(p,i){
+      var t=document.createElement('button');t.type='button';t.className='thumb';
+      t.setAttribute('aria-label','Фото '+(i+1));
+      t.innerHTML='<img src="'+p[0]+'" alt="" style="object-position:'+p[1]+'">';
+      t.addEventListener('click',function(){idx=i;show()});
+      thumbs.appendChild(t);
+    });
+    if(anim){show()}else{var p=c.photos[0];stage.src=p[0];stage.style.objectPosition=p[1];thumbs.children[0].setAttribute('aria-current','true')}
+    $('msg').className='msg';
+  }
+  render(false);
+
+  $('orderBtn').addEventListener('click',function(){
+    var c=colors[cur];
+    var text='Здравствуйте! Хочу оформить предзаказ: топ + накидка la etherea, цвет '+c.name+' ('+c.ru.toLowerCase()+'), one size, 5 950 ₽.';
+    var m=$('msg');
+    function done(ok){
+      m.textContent=ok?'Текст заказа скопирован. Вставьте его в диалог с @la.etherea.':'Скопируйте текст заказа и отправьте в Direct @la.etherea: '+text;
+      m.className='msg on';
+    }
+    window.open('https://ig.me/m/la.etherea','_blank','noopener');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)});
+    }else{done(false)}
+  });
+})();
+</script>
+
+</body>
+</html>
